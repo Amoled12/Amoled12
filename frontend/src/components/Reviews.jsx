@@ -37,7 +37,7 @@ export default function Reviews() {
               <div className="mt-8 flex items-center gap-2">
                 {Array.from({ length: r.rating }).map((_, k) => (
                   <Star
-                    key={k}
+                    key={`${r.id}-star-${k}`}
                     size={14}
                     className="fill-terracotta text-terracotta"
                   />

@@ -1,0 +1,33 @@
+{
+  "summary": "Regression run after refactor (extracted hooks: useBookingForm/useContactForm/useProperties/useScrolled; split components; added type hints in server.py; noValidate on booking form). Backend: 12/12 pytest cases passed. Frontend Playwright: home loads with all sections, properties+rooms render, WhatsApp button visible, booking happy path -> success, contact happy path -> success, /case/la-villetta shows Fuoco+Acqua+Aria, /case/montenero shows 110, mobile menu toggle opens drawer. NEW: empty booking form submit now correctly shows 'Seleziona le date di check-in e check-out.' (the LOW-priority issue from iteration_1 is now FIXED thanks to noValidate).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py still uses deprecated @app.on_event('shutdown'); modern lifespan handler preferred (non-blocking).",
+    "PROPERTIES is in-memory static data (acceptable for MVP).",
+    "No availability/overlap check on bookings: duplicate bookings for same dates accepted with status='pending' (acceptable for request-based flow).",
+    "WhatsApp number +390000000000 and contact phone +39 000 000 0000 are placeholders - replace before production.",
+    "Refactor looks clean: hooks isolate state, sub-components are small and focused, useMemo on marquee is appropriate, stable keys used in Reviews.",
+    "BookingForm.jsx noValidate fix is correct - JS validation now runs before HTML5 native validation, fixing iteration_1's LOW-priority issue."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A - all endpoints public",
+  "seed_data_creation": "Re-used existing TEST_-prefixed bookings/contacts; new TEST_ entries created during this run (low volume).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 12 pytest cases in /app/backend/tests/backend_test.py pass. Frontend uses data-testid throughout. Booking form now uses noValidate so empty-submit shows 'Seleziona le date' as expected. Mobile menu toggle data-testid='mobile-menu-toggle'; the open sheet does not use a stable testid but the menu items become visible (verified visually via screenshot). Property routes /case/la-villetta and /case/montenero work. Refactor regression: zero functional regressions.",
+  "rca of the issue": "N/A - no issues found. Iteration_1's only LOW finding (empty booking submit not showing JS error) was resolved by adding noValidate to the form element."
+}

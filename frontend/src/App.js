@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useCallback } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
@@ -9,7 +9,8 @@ import PropertyPage from "./pages/PropertyPage";
 
 function ScrollHandler() {
   const location = useLocation();
-  useEffect(() => {
+
+  const handleScroll = useCallback(() => {
     if (location.hash) {
       const el = document.querySelector(location.hash);
       if (el) {
@@ -19,6 +20,11 @@ function ScrollHandler() {
     }
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
+
+  useEffect(() => {
+    handleScroll();
+  }, [handleScroll]);
+
   return null;
 }
 

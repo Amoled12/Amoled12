@@ -6,7 +6,7 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone, date
 
@@ -14,19 +14,19 @@ from datetime import datetime, timezone, date
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+mongo_url: str = os.environ['MONGO_URL']
+client: AsyncIOMotorClient = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI(title="CaseVacanzeAbruzzo API")
-api_router = APIRouter(prefix="/api")
+app: FastAPI = FastAPI(title="CaseVacanzeAbruzzo API")
+api_router: APIRouter = APIRouter(prefix="/api")
 
 
 # ------------------ Models ------------------
 
 class BookingCreate(BaseModel):
-    property_id: str          # "la-villetta" | "montenero"
-    room_id: Optional[str] = None  # "fuoco" | "acqua" | "aria" | None for full apartment
+    property_id: str
+    room_id: Optional[str] = None
     check_in: date
     check_out: date
     guests: int = Field(ge=1, le=10)
@@ -71,7 +71,7 @@ class Contact(BaseModel):
 
 # ------------------ Static data ------------------
 
-PROPERTIES = [
+PROPERTIES: List[Dict[str, Any]] = [
     {
         "id": "la-villetta",
         "name": "La Villetta",
@@ -137,21 +137,23 @@ PROPERTIES = [
     },
 ]
 
+VALID_PROPERTY_IDS: List[str] = [p["id"] for p in PROPERTIES]
+
 
 # ------------------ Routes ------------------
 
 @api_router.get("/")
-async def root():
+async def root() -> Dict[str, str]:
     return {"message": "CaseVacanzeAbruzzo API"}
 
 
 @api_router.get("/properties")
-async def get_properties():
+async def get_properties() -> List[Dict[str, Any]]:
     return PROPERTIES
 
 
 @api_router.get("/properties/{property_id}")
-async def get_property(property_id: str):
+async def get_property(property_id: str) -> Dict[str, Any]:
     for prop in PROPERTIES:
         if prop["id"] == property_id:
             return prop
@@ -159,12 +161,11 @@ async def get_property(property_id: str):
 
 
 @api_router.post("/bookings", response_model=Booking)
-async def create_booking(payload: BookingCreate):
+async def create_booking(payload: BookingCreate) -> Booking:
     if payload.check_out <= payload.check_in:
         raise HTTPException(status_code=400, detail="La data di check-out deve essere successiva al check-in.")
 
-    valid_ids = [p["id"] for p in PROPERTIES]
-    if payload.property_id not in valid_ids:
+    if payload.property_id not in VALID_PROPERTY_IDS:
         raise HTTPException(status_code=400, detail="Struttura non valida.")
 
     booking = Booking(
@@ -178,29 +179,25 @@ async def create_booking(payload: BookingCreate):
         phone=payload.phone,
         message=payload.message,
     )
-    doc = booking.model_dump()
-    await db.bookings.insert_one(doc)
+    await db.bookings.insert_one(booking.model_dump())
     return booking
 
 
 @api_router.get("/bookings", response_model=List[Booking])
-async def list_bookings():
-    items = await db.bookings.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
-    return items
+async def list_bookings() -> List[Dict[str, Any]]:
+    return await db.bookings.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
 
 
 @api_router.post("/contacts", response_model=Contact)
-async def create_contact(payload: ContactCreate):
+async def create_contact(payload: ContactCreate) -> Contact:
     contact = Contact(**payload.model_dump())
-    doc = contact.model_dump()
-    await db.contacts.insert_one(doc)
+    await db.contacts.insert_one(contact.model_dump())
     return contact
 
 
 @api_router.get("/contacts", response_model=List[Contact])
-async def list_contacts():
-    items = await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
-    return items
+async def list_contacts() -> List[Dict[str, Any]]:
+    return await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
 
 
 app.include_router(api_router)
@@ -217,9 +214,9 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
-logger = logging.getLogger(__name__)
+logger: logging.Logger = logging.getLogger(__name__)
 
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
+async def shutdown_db_client() -> None:
     client.close()
