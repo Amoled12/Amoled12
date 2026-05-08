@@ -1,0 +1,128 @@
+{
+  "project_name": "CaseVacanzeAbruzzo",
+  "theme": "light",
+  "archetype": "1 - Organic & Earthy",
+  "domain": "Hospitality / Vacation Rentals / Nature",
+  "emotional_tone": "Grounded, authentic, trustworthy, breathtaking, sensory, and rooted in Abruzzo mountain culture.",
+  "colors": {
+    "primary": {
+      "DEFAULT": "#2D4A22",
+      "foreground": "#F9F6F0",
+      "description": "Deep Forest Green - represents the majestic woods of Majella and Gran Sasso."
+    },
+    "secondary": {
+      "DEFAULT": "#C55B3C",
+      "foreground": "#F9F6F0",
+      "description": "Terracotta/Brick - evokes the warm stone villages and rural Italian architecture. Used sparingly for distinct CTAs."
+    },
+    "background": {
+      "DEFAULT": "#F9F6F0",
+      "description": "Parchment/Cream - soft earthy base, much warmer and inviting than stark white."
+    },
+    "foreground": {
+      "DEFAULT": "#1A1A1A",
+      "description": "Soft Black - tinted slightly warm for readability without being abrasive."
+    },
+    "card": {
+      "DEFAULT": "#F2EBE1",
+      "foreground": "#1A1A1A",
+      "description": "Warm Sand - for property cards and elevated UI elements."
+    },
+    "border": {
+      "DEFAULT": "#E0D5C1",
+      "description": "Stone Grey/Beige - subtle natural separation."
+    },
+    "accent": {
+      "fuoco": "#A03C28",
+      "acqua": "#3B6E7D",
+      "aria": "#EAE5D9"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Cormorant Garamond, ui-serif, Georgia, Cambria, Times New Roman, Times, serif",
+      "body": "Figtree, system-ui, -apple-system, sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-5xl md:text-6xl lg:text-7xl font-serif tracking-tight leading-none",
+      "h2": "text-4xl md:text-5xl font-serif tracking-tight text-primary",
+      "h3": "text-2xl md:text-3xl font-serif text-foreground/90",
+      "body": "text-base md:text-lg font-sans leading-relaxed text-foreground/80",
+      "overline": "text-xs font-sans uppercase tracking-[0.2em] text-secondary font-semibold"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (p-12 to p-32 between sections), emphasizing negative space to let photography and editorial typography breathe.",
+    "grids": {
+      "marketing": "Use the Tetris Grid (asymmetric) for the hero and about sections. grid-cols-1 md:grid-cols-12.",
+      "properties": "Use 2-column or 3-column dense grids for room listings, avoiding default Shadcn cards in favor of minimalist image-heavy blocks."
+    },
+    "container": "max-w-7xl mx-auto px-6 md:px-12 lg:px-24"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground rounded-none px-8 py-6 hover:bg-primary/90 transition-colors uppercase tracking-widest text-sm",
+      "secondary": "border border-border bg-transparent text-foreground hover:bg-card transition-colors rounded-none px-8 py-6 uppercase tracking-widest text-sm",
+      "whatsapp": "fixed bottom-6 right-6 bg-[#25D366] text-white rounded-full p-4 shadow-xl hover:scale-105 transition-transform z-50"
+    },
+    "cards": {
+      "style": "Cardless approach. Use flat geometric layouts. Large imagery with text directly below, bordered by thin 1px natural dividers (border-border). Avoid heavy box-shadows."
+    },
+    "forms": {
+      "inputs": "bg-transparent border-b-2 border-border border-t-0 border-l-0 border-r-0 rounded-none focus:ring-0 focus:border-primary px-0 py-4 font-serif text-lg",
+      "calendar": "Use Shadcn calendar, customized to remove Vercel-look. Soften radii to 0px (sharp edges) or match earthy tones."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Apply a subtle SVG noise overlay across the background to give a 'paper' or 'stone' tactile feel.",
+    "glassmorphism": "Used ONLY for the sticky header (bg-background/80 backdrop-blur-xl border-b border-border/50). Never use transparent backgrounds on text overlays without gradient or blur.",
+    "motion": "Slow, elegant fades. Use Framer Motion for scroll reveals (y: 20, opacity: 0 -> 1 over 0.8s)."
+  },
+  "media_and_assets": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1716024804086-7d3bc5cb916a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnJ1enpvJTIwbW91bnRhaW4lMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzc4MDkxNjA3fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dramatic Abruzzo mountain landscape for the main hero."
+    },
+    "about_escursionismo": {
+      "url": "https://images.unsplash.com/photo-1686644639739-9e22b9d49b1f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxoaWtlcnMlMjBtb3VudGFpbiUyMG5hdHVyZXxlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Rocky mountain path representing Majella/Gran Sasso hiking."
+    },
+    "properties": {
+      "la_villetta": {
+        "url": "https://images.unsplash.com/photo-1760681555936-9ed26729ff92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxpdGFsaWFuJTIwc3RvbmUlMjBob3VzZSUyMHJ1c3RpY3xlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Exterior shot of a rustic stone house representing La Villetta (Villalago)."
+      },
+      "montenero_apartment": {
+        "url": "https://images.unsplash.com/photo-1759062012140-b6bec419fde8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwxfHxpdGFsaWFuJTIwc3RvbmUlMjBob3VzZSUyMHJ1c3RpY3xlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Stone facade representing the Montenero Valcocchiara apartment."
+      }
+    },
+    "rooms_la_villetta": {
+      "fuoco": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/52136eb68386de70d5448251ef7e781966f744d39761c4b9a243a6425643d595.png",
+        "description": "The 'Fire' room: warm terracotta tones, earthy, intimate."
+      },
+      "acqua": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/009481caac7672f21ea7f80365b667c83bafe269c4059ea87411cd6a76412352.png",
+        "description": "The 'Water' room: calming sage and blue, tranquil."
+      },
+      "aria": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/0da7f0185d832d7c4c9120635b6c64efa693290de23c3bb94ff715b99095bfe5.png",
+        "description": "The 'Air' room: breezy, light, cream and white linens."
+      }
+    }
+  },
+  "testing_guidelines": {
+    "required_attributes": "All interactive elements (buttons, links, form inputs) MUST include a 'data-testid' attribute.",
+    "convention": "kebab-case, role-based. e.g., 'data-testid=\"booking-submit-button\"', 'data-testid=\"room-card-fuoco\"'"
+  },
+  "instructions_to_main_agent": [
+    "Build the UI prioritizing the 'Organic & Earthy' archetype. This is an Italian mountain B&B, not a SaaS app.",
+    "Use pure HTML/Tailwind for structural marketing/hero sections to achieve the Tetris Grid. Do not lock sections into generic Shadcn cards.",
+    "For complex interactives (Calendar, Select, Forms for Booking), USE Shadcn UI but heavily customize the CSS to remove the default tech-look.",
+    "Enforce the typography rules strictly: Cormorant Garamond (or similar Serif) for all Headings. Figtree/sans for body. NO Inter.",
+    "Do NOT use placeholder text or placeholder images. Use the provided Unsplash and generated image URLs for the respective sections.",
+    "The Hero overlay should be minimal, e.g., bg-black/30 or a gradient overlay to preserve the visibility of the Abruzzo mountains while ensuring text contrast.",
+    "Ensure 'data-testid' is added to all functional and navigational elements."
+  ]
+}
