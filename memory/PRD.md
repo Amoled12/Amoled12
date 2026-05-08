@@ -45,7 +45,20 @@ Email prenotazioni: `prenotazioni@bedbreakfastguida.it`
 - ✅ Routing: HomePage + PropertyPage `/case/:id`
 - ✅ Design Organic & Earthy con texture, font serif eleganti, layout asimmetrici
 - ✅ Mobile menu sheet + smooth-scroll hash navigation
-- ✅ Testing: 100% backend + 100% frontend (Playwright e2e su prenotazioni, contatti, navigazione, dettagli case)
+- ✅ Testing iter 1: 100% backend + 100% frontend
+
+## Code Quality Refactor (08 Mag 2026)
+- ✅ Custom hooks estratti: `useBookingForm`, `useContactForm`, `useProperties`/`useProperty`, `useScrolled` per separare state e business logic dalla UI
+- ✅ Sub-components estratti in `Hero` (HeroBackground/HeroCopy/HeroMeta/HeroMarquee), `Header` (Logo/DesktopNav/MobileSheet), `BookingForm` (BookingDates/BookingFields/PropertyRadioGroup/StatusBanner), `Contact` (ContactInfoColumn/ContactFormColumn/ContactStatusBanner), `PropertyPage` (PropertyHeroSection/PropertyDescription/PropertyRoomsList/RoomTile)
+- ✅ `useMemo` per marquee items in Hero
+- ✅ Chiavi React stabili in Reviews (`${r.id}-star-${k}`)
+- ✅ `CALENDAR_DISABLED` extracted (no inline object)
+- ✅ Validazione form estratta in funzioni pure (`validateBooking`, `validateContact`)
+- ✅ `noValidate` su form per dare priorità alla validazione JS personalizzata in italiano
+- ✅ Type hints aggiunti a tutto `server.py`
+- ✅ Cleanup race condition in fetch hooks (active flag)
+- ✅ Lint pulito su tutto il codice (ESLint + Ruff)
+- ✅ Testing iter 2: 100% backend + 100% frontend, zero regressioni
 
 ## Backlog / Next Tasks (P0/P1/P2)
 **P0 — Da sostituire prima della messa online**
