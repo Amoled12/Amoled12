@@ -1,0 +1,79 @@
+# Guida Escursionismo · Case Vacanze Abruzzo — PRD
+
+## Original Problem Statement
+Modernizzare il sito esistente https://www.bedbreakfastguida.it/ (guida escursionismo in Abruzzo, dalla Majella al Gran Sasso, Parchi Nazionali) mantenendo l'identità outdoor/montagna e aggiungendo una nuova sezione **CaseVacanzeAbruzzo** per affittare:
+
+- **La Villetta** (Villalago, AQ) — casa indipendente su 2 piani, 3 camere a tema:
+  - Fuoco (matrimoniale)
+  - Acqua (matrimoniale)
+  - Aria (singola)
+- **Appartamento** (Montenero Valcocchiara, IS) — appartamento intero, 1 matrimoniale + opzione 2 letti singoli, **€110/notte**, vista montagna, parcheggio sulla piazzetta. Totale 3 posti letto.
+
+Email prenotazioni: `prenotazioni@bedbreakfastguida.it`
+
+## User Personas
+- **Famiglie e coppie** in cerca di natura, montagna e silenzio
+- **Escursionisti** che vogliono guida certificata + alloggio in pacchetto
+- **Turisti stranieri** (Francia/Germania) attratti dai Parchi Nazionali
+
+## Architecture
+- Frontend: **React 19 + Tailwind CSS** (palette Organic & Earthy: forest green / terracotta / parchment), font serif Cormorant Garamond + sans Figtree
+- Backend: **FastAPI** con prefix `/api`
+- DB: **MongoDB** (collections: `bookings`, `contacts`)
+- WhatsApp: pulsante floating con link `wa.me`
+- Mappa: OpenStreetMap embed
+- Mobile responsive, smooth scroll, paper-grain texture
+
+## Core Requirements
+- Hero immersivo con immagine montagna Abruzzo
+- Sezione "Le Case" con 2 strutture (cards asimmetriche)
+- Pagine dettaglio per ogni casa (`/case/la-villetta`, `/case/montenero`)
+- Sezione "Le Stanze" (Fuoco/Acqua/Aria) con foto generate
+- Form prenotazione con calendario `react-day-picker` (italiano)
+- Form contatti con mappa
+- Recensioni clienti
+- Blog escursioni (4 post originali riadattati)
+- WhatsApp button persistente
+- SEO meta tags + Open Graph
+- Tutti gli elementi interattivi hanno `data-testid`
+
+## What's Been Implemented (08 Mag 2026)
+- ✅ Backend API: `GET /api/properties`, `GET /api/properties/{id}`, `POST /api/bookings`, `GET /api/bookings`, `POST /api/contacts`, `GET /api/contacts`
+- ✅ Validazione Pydantic + EmailStr; controllo date check_in < check_out
+- ✅ Persistenza MongoDB (UUID, datetime ISO string, no `_id` leak)
+- ✅ Frontend: Header, Hero (con marquee), About, Properties, Rooms, Escursioni, Blog, Reviews, BookingForm, Contact, Footer, WhatsAppButton
+- ✅ Routing: HomePage + PropertyPage `/case/:id`
+- ✅ Design Organic & Earthy con texture, font serif eleganti, layout asimmetrici
+- ✅ Mobile menu sheet + smooth-scroll hash navigation
+- ✅ Testing: 100% backend + 100% frontend (Playwright e2e su prenotazioni, contatti, navigazione, dettagli case)
+
+## Backlog / Next Tasks (P0/P1/P2)
+**P0 — Da sostituire prima della messa online**
+- Numero telefono reale (placeholder `+39 000 000 0000`)
+- Numero WhatsApp reale (placeholder)
+- Prezzi notte camere La Villetta (attualmente "Su richiesta")
+
+**P1 — Miglioramenti**
+- Foto reali delle stanze (attualmente foto generate + Unsplash)
+- Email transazionale (SendGrid/Resend) per notificare arrivo prenotazione
+- Coordinate mappa precise per Villalago + Montenero
+- Pagina blog full con articoli completi (attualmente solo excerpt)
+- Disponibilità reale: blocco date già prenotate sul calendario
+- Multilingua (IT/EN/FR)
+
+**P2 — Avanzato**
+- Pagamenti online (Stripe) con caparra
+- Dashboard admin per gestire prenotazioni
+- Recensioni dinamiche con form invio
+- iCal sync con Airbnb/Booking.com
+
+## Test Credentials
+N/A — tutti gli endpoint sono pubblici (request-based booking, no login).
+
+## Files of Reference
+- `/app/backend/server.py`
+- `/app/frontend/src/App.js`
+- `/app/frontend/src/data/site.js`
+- `/app/frontend/src/components/{Header,Hero,About,Properties,Rooms,Escursioni,Blog,Reviews,BookingForm,Contact,Footer,WhatsAppButton}.jsx`
+- `/app/frontend/src/pages/{HomePage,PropertyPage}.jsx`
+- `/app/design_guidelines.json`
