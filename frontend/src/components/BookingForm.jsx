@@ -14,6 +14,17 @@ const TODAY = new Date();
 TODAY.setHours(0, 0, 0, 0);
 const CALENDAR_DISABLED = { before: TODAY };
 
+function DateLabel({ label, date }) {
+  return (
+    <div>
+      <div className="overline text-ink/60">{label}</div>
+      <div className="font-serif text-2xl text-forest mt-1">
+        {date ? format(date, "dd MMM yyyy", { locale: it }) : "—"}
+      </div>
+    </div>
+  );
+}
+
 function BookingDates({ range, setRange }) {
   return (
     <div className="col-span-12 lg:col-span-6 border-t border-stone pt-8">
@@ -30,18 +41,8 @@ function BookingDates({ range, setRange }) {
         />
       </div>
       <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
-        <div>
-          <div className="overline text-ink/60">Check-in</div>
-          <div className="font-serif text-2xl text-forest mt-1">
-            {range?.from ? format(range.from, "dd MMM yyyy", { locale: it }) : "—"}
-          </div>
-        </div>
-        <div>
-          <div className="overline text-ink/60">Check-out</div>
-          <div className="font-serif text-2xl text-forest mt-1">
-            {range?.to ? format(range.to, "dd MMM yyyy", { locale: it }) : "—"}
-          </div>
-        </div>
+        <DateLabel label="Check-in" date={range?.from} />
+        <DateLabel label="Check-out" date={range?.to} />
       </div>
     </div>
   );
@@ -111,56 +112,90 @@ function StatusBanner({ status, errorMsg }) {
   return null;
 }
 
+function Field({ label, children }) {
+  return (
+    <div>
+      <span className="overline text-ink/60">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+function RoomSelect({ property, room, onChange }) {
+  return (
+    <Field label="03 — Sistemazione">
+      <select
+        value={room}
+        onChange={(e) => onChange(e.target.value)}
+        className="input-underline mt-2"
+        data-testid="booking-room-select"
+      >
+        {ROOM_OPTIONS[property].map((r) => (
+          <option key={r.value} value={r.value}>
+            {r.label}
+          </option>
+        ))}
+      </select>
+    </Field>
+  );
+}
+
+function GuestsPhoneRow({ guests, phone, setters }) {
+  return (
+    <div className="grid grid-cols-2 gap-6">
+      <Field label="04 — Ospiti">
+        <input
+          type="number"
+          min={1}
+          max={6}
+          value={guests}
+          onChange={(e) => setters.setGuests(e.target.value)}
+          className="input-underline mt-2"
+          data-testid="booking-guests-input"
+        />
+      </Field>
+      <Field label="05 — Telefono (opz.)">
+        <input
+          type="tel"
+          value={phone}
+          onChange={(e) => setters.setPhone(e.target.value)}
+          placeholder="+39 …"
+          className="input-underline mt-2"
+          data-testid="booking-phone-input"
+        />
+      </Field>
+    </div>
+  );
+}
+
+function SubmitButton({ loading }) {
+  return (
+    <button
+      type="submit"
+      disabled={loading}
+      data-testid="booking-submit-button"
+      className="w-full bg-forest text-parchment overline px-7 py-5 hover:bg-ink transition-colors flex items-center justify-center gap-3 disabled:opacity-60"
+    >
+      {loading ? (
+        <>
+          <Loader2 size={16} className="animate-spin" /> Invio…
+        </>
+      ) : (
+        "Invia richiesta di prenotazione"
+      )}
+    </button>
+  );
+}
+
 function BookingFields({ state, setters }) {
   const { property, room, guests, name, email, phone, message, status, errorMsg } = state;
   return (
     <div className="col-span-12 lg:col-span-6 border-t border-stone pt-8 space-y-8">
       <PropertyRadioGroup property={property} setProperty={setters.setProperty} />
+      <RoomSelect property={property} room={room} onChange={setters.setRoom} />
+      <GuestsPhoneRow guests={guests} phone={phone} setters={setters} />
 
-      <div>
-        <span className="overline text-ink/60">03 — Sistemazione</span>
-        <select
-          value={room}
-          onChange={(e) => setters.setRoom(e.target.value)}
-          className="input-underline mt-2"
-          data-testid="booking-room-select"
-        >
-          {ROOM_OPTIONS[property].map((r) => (
-            <option key={r.value} value={r.value}>
-              {r.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="grid grid-cols-2 gap-6">
-        <div>
-          <span className="overline text-ink/60">04 — Ospiti</span>
-          <input
-            type="number"
-            min={1}
-            max={6}
-            value={guests}
-            onChange={(e) => setters.setGuests(e.target.value)}
-            className="input-underline mt-2"
-            data-testid="booking-guests-input"
-          />
-        </div>
-        <div>
-          <span className="overline text-ink/60">05 — Telefono (opz.)</span>
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => setters.setPhone(e.target.value)}
-            placeholder="+39 …"
-            className="input-underline mt-2"
-            data-testid="booking-phone-input"
-          />
-        </div>
-      </div>
-
-      <div>
-        <span className="overline text-ink/60">06 — Nome e cognome</span>
+      <Field label="06 — Nome e cognome">
         <input
           type="text"
           value={name}
@@ -169,10 +204,9 @@ function BookingFields({ state, setters }) {
           className="input-underline mt-2"
           data-testid="booking-name-input"
         />
-      </div>
+      </Field>
 
-      <div>
-        <span className="overline text-ink/60">07 — Email</span>
+      <Field label="07 — Email">
         <input
           type="email"
           value={email}
@@ -181,10 +215,9 @@ function BookingFields({ state, setters }) {
           className="input-underline mt-2"
           data-testid="booking-email-input"
         />
-      </div>
+      </Field>
 
-      <div>
-        <span className="overline text-ink/60">08 — Note (opz.)</span>
+      <Field label="08 — Note (opz.)">
         <textarea
           value={message}
           onChange={(e) => setters.setMessage(e.target.value)}
@@ -193,24 +226,10 @@ function BookingFields({ state, setters }) {
           rows={3}
           data-testid="booking-message-input"
         />
-      </div>
+      </Field>
 
       <StatusBanner status={status} errorMsg={errorMsg} />
-
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        data-testid="booking-submit-button"
-        className="w-full bg-forest text-parchment overline px-7 py-5 hover:bg-ink transition-colors flex items-center justify-center gap-3 disabled:opacity-60"
-      >
-        {status === "loading" ? (
-          <>
-            <Loader2 size={16} className="animate-spin" /> Invio…
-          </>
-        ) : (
-          "Invia richiesta di prenotazione"
-        )}
-      </button>
+      <SubmitButton loading={status === "loading"} />
     </div>
   );
 }

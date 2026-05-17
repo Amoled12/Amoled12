@@ -84,10 +84,10 @@ function HeroMeta() {
 function HeroMarquee() {
   const items = useMemo(
     () =>
-      [0, 1].flatMap((i) =>
-        MARQUEE_WORDS.map((w, j) => (
-          <span key={`${i}-${j}-${w}`} className="flex items-center gap-12">
-            {w}
+      [0, 1].flatMap((iteration) =>
+        MARQUEE_WORDS.map((word, index) => (
+          <span key={`${iteration}-${word}-${index}`} className="flex items-center gap-12">
+            {word}
             <span className="text-terracotta">✦</span>
           </span>
         )),

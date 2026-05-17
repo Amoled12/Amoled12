@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import axios from "axios";
 import { format, differenceInCalendarDays } from "date-fns";
 import { SITE } from "../data/site";
@@ -30,6 +30,16 @@ export const ROOM_OPTIONS = {
   ],
 };
 
+const INITIAL_FORM = {
+  property: "la-villetta",
+  room: "argatone",
+  guests: 2,
+  name: "",
+  email: "",
+  phone: "",
+  message: "",
+};
+
 function validateBooking({ range, name, email }) {
   if (!range?.from || !range?.to) {
     return "Seleziona le date di check-in e check-out.";
@@ -44,75 +54,86 @@ function validateBooking({ range, name, email }) {
   return null;
 }
 
+function buildPayload(form, range) {
+  return {
+    property_id: form.property,
+    room_id: form.room,
+    check_in: format(range.from, "yyyy-MM-dd"),
+    check_out: format(range.to, "yyyy-MM-dd"),
+    guests: Number(form.guests),
+    full_name: form.name,
+    email: form.email,
+    phone: form.phone || null,
+    message: form.message || null,
+  };
+}
+
+function extractErrorMessage(err) {
+  return (
+    err?.response?.data?.detail ||
+    "Si è verificato un errore. Riprova o scrivici via email."
+  );
+}
+
 export function useBookingForm() {
-  const [property, setProperty] = useState("la-villetta");
-  const [room, setRoom] = useState("argatone");
+  const [form, setForm] = useState(INITIAL_FORM);
   const [range, setRange] = useState(undefined);
-  const [guests, setGuests] = useState(2);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
   const [status, setStatus] = useState("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
+  // Ref keeps the latest state without bloating submit deps
+  const latest = useRef({ form, range });
+  latest.current = { form, range };
+
+  const updateField = useCallback((key) => (value) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+  }, []);
+
   const handlePropertyChange = useCallback((val) => {
-    setProperty(val);
-    setRoom(ROOM_OPTIONS[val][0].value);
+    setForm((prev) => ({
+      ...prev,
+      property: val,
+      room: ROOM_OPTIONS[val][0].value,
+    }));
   }, []);
 
-  const reset = useCallback(() => {
-    setName("");
-    setEmail("");
-    setPhone("");
-    setMessage("");
-    setRange(undefined);
+  const submit = useCallback(async (e) => {
+    e.preventDefault();
+    setErrorMsg("");
+    const { form: f, range: r } = latest.current;
+    const error = validateBooking({ range: r, name: f.name, email: f.email });
+    if (error) {
+      setErrorMsg(error);
+      setStatus("error");
+      return;
+    }
+    setStatus("loading");
+    try {
+      await axios.post(`${API}/bookings`, buildPayload(f, r));
+      setStatus("success");
+      setForm((prev) => ({ ...prev, name: "", email: "", phone: "", message: "" }));
+      setRange(undefined);
+    } catch (err) {
+      setStatus("error");
+      setErrorMsg(extractErrorMessage(err));
+    }
   }, []);
-
-  const submit = useCallback(
-    async (e) => {
-      e.preventDefault();
-      setErrorMsg("");
-
-      const error = validateBooking({ range, name, email });
-      if (error) {
-        setErrorMsg(error);
-        setStatus("error");
-        return;
-      }
-
-      setStatus("loading");
-      try {
-        await axios.post(`${API}/bookings`, {
-          property_id: property,
-          room_id: room,
-          check_in: format(range.from, "yyyy-MM-dd"),
-          check_out: format(range.to, "yyyy-MM-dd"),
-          guests: Number(guests),
-          full_name: name,
-          email,
-          phone: phone || null,
-          message: message || null,
-        });
-        setStatus("success");
-        reset();
-      } catch (err) {
-        setStatus("error");
-        setErrorMsg(
-          err?.response?.data?.detail ||
-            "Si è verificato un errore. Riprova o scrivici via email.",
-        );
-      }
-    },
-    [property, room, range, guests, name, email, phone, message, reset],
-  );
 
   const targetEmail =
-    PROPERTY_OPTIONS.find((p) => p.value === property)?.email || SITE.email;
+    PROPERTY_OPTIONS.find((p) => p.value === form.property)?.email || SITE.email;
 
   return {
-    state: { property, room, range, guests, name, email, phone, message, status, errorMsg, targetEmail },
-    setters: { setProperty: handlePropertyChange, setRoom, setRange, setGuests, setName, setEmail, setPhone, setMessage },
+    state: { ...form, range, status, errorMsg, targetEmail },
+    setters: {
+      setProperty: handlePropertyChange,
+      setRoom: updateField("room"),
+      setRange,
+      setGuests: updateField("guests"),
+      setName: updateField("name"),
+      setEmail: updateField("email"),
+      setPhone: updateField("phone"),
+      setMessage: updateField("message"),
+    },
     submit,
     minNights: MIN_NIGHTS,
   };

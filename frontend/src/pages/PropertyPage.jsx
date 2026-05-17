@@ -149,8 +149,8 @@ function PropertyDescription({ property }) {
             {property.short_description}
           </p>
           <div className="mt-6 space-y-5 text-ink/70 leading-relaxed">
-            {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+            {paragraphs.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
 
