@@ -60,6 +60,22 @@ Email prenotazioni: `prenotazioni@bedbreakfastguida.it`
 - ✅ Lint pulito su tutto il codice (ESLint + Ruff)
 - ✅ Testing iter 2: 100% backend + 100% frontend, zero regressioni
 
+## Real Data & Booking Rules (17 Mag 2026)
+- ✅ Telefono reale: **+39 347 557 5453** (display + tel: + wa.me)
+- ✅ Pulsante WhatsApp ora linkato a `https://wa.me/393475575453`
+- ✅ Site name aggiornato: **casevacanzabruzzo.bedbreakfastguida.it** (titolo + footer)
+- ✅ Header rebranding: "Case Vacanze Abruzzo" primario, "Guida Escursionismo" secondario
+- ✅ Email per struttura:
+  - Villalago: `prenotazioni@villalago.bedbreakfastguida.it`
+  - Montenero: `prenotazioni@montenero.bedbreakfastguida.it`
+- ✅ Backend `notify_email` salvato per ogni booking in base alla struttura selezionata
+- ✅ Booking form: rimossa opzione "Tutta la villetta", solo 3 stanze (Fuoco/Acqua/Aria)
+- ✅ **Soggiorno minimo 2 notti** — validazione lato JS (immediata) e lato backend (HTTP 400)
+- ✅ Footer e sezione Contatti mostrano entrambe le email + telefono + WhatsApp
+- ✅ Form prenotazione mostra dinamicamente a quale email arriverà la richiesta
+- ✅ **Foto reali** della Villetta caricate (Fuoco, Acqua, Aria + camino + scala) usate sia nella sezione Stanze sia in una nuova **Galleria** sulla pagina dettaglio `/case/la-villetta`
+- ✅ Testing iter 3: 15/15 backend test + Playwright frontend → 100% pass, zero bug
+
 ## Backlog / Next Tasks (P0/P1/P2)
 **P0 — Da sostituire prima della messa online**
 - Numero telefono reale (placeholder `+39 000 000 0000`)
