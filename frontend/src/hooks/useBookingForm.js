@@ -46,7 +46,7 @@ function validateBooking({ range, name, email }) {
 
 export function useBookingForm() {
   const [property, setProperty] = useState("la-villetta");
-  const [room, setRoom] = useState("fuoco");
+  const [room, setRoom] = useState("argatone");
   const [range, setRange] = useState(undefined);
   const [guests, setGuests] = useState(2);
   const [name, setName] = useState("");

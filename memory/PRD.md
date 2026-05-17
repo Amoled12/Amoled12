@@ -69,12 +69,23 @@ Email prenotazioni: `prenotazioni@bedbreakfastguida.it`
   - Villalago: `prenotazioni@villalago.bedbreakfastguida.it`
   - Montenero: `prenotazioni@montenero.bedbreakfastguida.it`
 - ✅ Backend `notify_email` salvato per ogni booking in base alla struttura selezionata
-- ✅ Booking form: rimossa opzione "Tutta la villetta", solo 3 stanze (Fuoco/Acqua/Aria)
 - ✅ **Soggiorno minimo 2 notti** — validazione lato JS (immediata) e lato backend (HTTP 400)
-- ✅ Footer e sezione Contatti mostrano entrambe le email + telefono + WhatsApp
-- ✅ Form prenotazione mostra dinamicamente a quale email arriverà la richiesta
-- ✅ **Foto reali** della Villetta caricate (Fuoco, Acqua, Aria + camino + scala) usate sia nella sezione Stanze sia in una nuova **Galleria** sulla pagina dettaglio `/case/la-villetta`
-- ✅ Testing iter 3: 15/15 backend test + Playwright frontend → 100% pass, zero bug
+- ✅ Foto reali della Villetta caricate e usate sia in Stanze che nella Galleria
+
+## Content Update (17 Mag 2026 — pomeriggio)
+- ✅ **Rinominate le camere della Villetta** con i nomi delle montagne del territorio:
+  - **Argatone** — Camera doppia matrimoniale · €90 · Monte Argatone 2.149 m
+  - **Terratta** — Camera doppia matrimoniale · €80 · Monte Terratta 2.208 m
+  - **Montagna Grande** — Letto singolo + divano letto matrimoniale (fino a 3 ospiti) · €60 · Montagna Grande di Villalago 1.773 m
+- ✅ Descrizioni complete per entrambe le strutture:
+  - Villalago: PNALM, Lago di San Domenico, Eremo, Scanno, avvistamento cervi, vicinanza al Parco
+  - Montenero: borgo medievale, Pantano della Zittola, cavallo pentro, parcheggio in piazza, 5 min da Castel di Sangro
+- ✅ Sezione "Come arrivare" per La Villetta (uscita Cocullo)
+- ✅ Montenero ora ha **tariffe per ospiti** (€120 / €150 / €180) e `max_guests` aggiornato a 4
+- ✅ Sezione Rooms ridisegnata: "Argatone. Terratta. Montagna Grande." con icone montagna
+- ✅ Pagina dettaglio mostra tabella tariffe a fasce per Montenero (`pricing-tier-2/3/4`)
+- ✅ Bug fix: state iniziale del booking form aggiornato da `"fuoco"` a `"argatone"` (segnalato da testing agent)
+- ✅ Testing iter 4: 18/18 pytest + Playwright frontend → 100% pass + bug fix verificato
 
 ## Backlog / Next Tasks (P0/P1/P2)
 **P0 — Da sostituire prima della messa online**
