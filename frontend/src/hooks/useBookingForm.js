@@ -21,12 +21,12 @@ export const PROPERTY_OPTIONS = [
 
 export const ROOM_OPTIONS = {
   "la-villetta": [
-    { value: "fuoco", label: "Camera Fuoco (matrimoniale)" },
-    { value: "acqua", label: "Camera Acqua (matrimoniale)" },
-    { value: "aria", label: "Camera Aria (singola)" },
+    { value: "argatone", label: "Argatone — doppia matrimoniale (€90)" },
+    { value: "terratta", label: "Terratta — doppia matrimoniale (€80)" },
+    { value: "montagnagrande", label: "Montagna Grande — singolo + divano letto matr. (€60)" },
   ],
   montenero: [
-    { value: "appartamento-intero", label: "Appartamento intero (3 posti letto)" },
+    { value: "appartamento-intero", label: "Appartamento intero (€120 / €150 / €180 in base agli ospiti)" },
   ],
 };
 

@@ -1,46 +1,49 @@
 import React from "react";
 import { ROOM_IMAGES } from "../data/site";
-import { Flame, Droplet, Wind } from "lucide-react";
+import { Mountain, Triangle } from "lucide-react";
 
 const ROOMS = [
   {
-    id: "fuoco",
-    name: "Fuoco",
-    type: "Matrimoniale",
-    icon: Flame,
-    color: "text-fuoco",
+    id: "argatone",
+    name: "Argatone",
+    meta: "Monte Argatone — 2.149 m",
+    type: "Camera doppia matrimoniale",
+    price: 90,
+    icon: Mountain,
     bg: "bg-[#A03C28]",
-    image: ROOM_IMAGES.fuoco,
+    image: ROOM_IMAGES.argatone,
     quote:
-      "Tonalità calde di terracotta, lino color ruggine, una luce che sembra sempre tramonto.",
+      "Letto matrimoniale in ottone, copriletto rosso a motivi tradizionali, mobili d'epoca: l'eleganza calda di un'altra montagna.",
     detail:
-      "La camera Fuoco è la più intima della Villetta. Letto matrimoniale, vista sul borgo di Villalago, riscaldamento autonomo.",
+      "Camera doppia matrimoniale, luce ambrata, atmosfera intima. Dedicata al Monte Argatone, una delle vette più imponenti dei Marsicani.",
   },
   {
-    id: "acqua",
-    name: "Acqua",
-    type: "Matrimoniale",
-    icon: Droplet,
-    color: "text-acqua",
+    id: "terratta",
+    name: "Terratta",
+    meta: "Monte Terratta — 2.208 m",
+    type: "Camera doppia matrimoniale",
+    price: 80,
+    icon: Triangle,
     bg: "bg-[#3B6E7D]",
-    image: ROOM_IMAGES.acqua,
+    image: ROOM_IMAGES.terratta,
     quote:
-      "Salvia profonda e azzurro lago. Il colore del Lago di Scanno entra in stanza dalla finestra.",
+      "Tendaggi color oro, ferro battuto, balconcino sul verde. Una camera che respira con la valle.",
     detail:
-      "La camera Acqua respira pace. Letto matrimoniale, finestra sul cortile interno, il rumore del torrente in lontananza.",
+      "Camera doppia matrimoniale, tranquilla e luminosa. Prende il nome dal Monte Terratta, vetta che domina il Lago di Scanno.",
   },
   {
-    id: "aria",
-    name: "Aria",
-    type: "Singola",
-    icon: Wind,
-    color: "text-ink",
+    id: "montagnagrande",
+    name: "Montagna Grande",
+    meta: "Montagna Grande di Villalago — 1.773 m",
+    type: "Letto singolo + divano letto matrimoniale · fino a 3 ospiti",
+    price: 60,
+    icon: Mountain,
     bg: "bg-stone",
-    image: ROOM_IMAGES.aria,
+    image: ROOM_IMAGES.montagnagrande,
     quote:
-      "Bianchi caldi, cotone, dettagli in legno chiaro. La camera che si riempie di luce per prima al mattino.",
+      "La porta-finestra si apre sul giardino e sul verde. Mattino chiaro, sera silenziosa.",
     detail:
-      "La camera Aria è perfetta per chi viaggia da solo o per il terzo letto della famiglia. Letto singolo, scrittoio.",
+      "Camera luminosa con letto singolo e divano letto matrimoniale: ideale per coppie, piccoli gruppi o viaggiatori solitari. Su valutazione, il letto singolo può essere spostato in una camera doppia.",
   },
 ];
 
@@ -54,17 +57,19 @@ export default function Rooms() {
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
         <div className="grid grid-cols-12 gap-6 mb-16">
           <div className="col-span-12 md:col-span-6">
-            <span className="overline text-terracotta">Le tre stanze</span>
+            <span className="overline text-terracotta">Le tre stanze · La Villetta</span>
             <h2 className="mt-6 font-serif text-4xl md:text-6xl text-forest leading-[0.95]">
-              Fuoco. Acqua.
+              Argatone. Terratta.
               <br />
-              <span className="italic font-light">Aria.</span>
+              <span className="italic font-light">Montagna Grande.</span>
             </h2>
           </div>
           <div className="col-span-12 md:col-span-5 md:col-start-8 flex items-end">
             <p className="text-lg text-ink/80 leading-relaxed">
-              A La Villetta, ogni camera è dedicata a un elemento naturale: tre
-              identità, tre palette, tre modi di abitare la montagna.
+              Tre camere a Villalago, ognuna intitolata a una montagna del
+              territorio. Due doppie matrimoniali e una camera con letto singolo
+              e divano letto matrimoniale, con uso comune di cucina e soggiorno
+              con camino.
             </p>
           </div>
         </div>
@@ -112,18 +117,27 @@ function RoomBlock({ room, index }) {
         <h3 className="mt-6 font-serif text-5xl md:text-6xl text-forest tracking-tight">
           {room.name}
         </h3>
+        <div className="mt-2 overline text-terracotta">{room.meta}</div>
         <p className="mt-6 font-serif italic text-2xl text-ink/80 leading-snug">
           «{room.quote}»
         </p>
         <p className="mt-6 text-ink/70 leading-relaxed">{room.detail}</p>
-        <a
-          href="/#prenota"
-          data-testid={`room-cta-${room.id}`}
-          className="mt-8 inline-flex items-center gap-2 overline text-forest hover:text-terracotta transition-colors"
-        >
-          Prenota la camera {room.name}
-          <span aria-hidden>→</span>
-        </a>
+        <div className="mt-6 flex items-center justify-between border-t border-stone pt-4">
+          <div>
+            <div className="overline text-ink/60">Tariffa</div>
+            <div className="font-serif text-3xl text-forest">
+              €{room.price}
+              <span className="text-base text-ink/60 font-sans"> / notte</span>
+            </div>
+          </div>
+          <a
+            href="/#prenota"
+            data-testid={`room-cta-${room.id}`}
+            className="overline text-forest hover:text-terracotta transition-colors inline-flex items-center gap-2"
+          >
+            Prenota <span aria-hidden>→</span>
+          </a>
+        </div>
       </div>
     </div>
   );

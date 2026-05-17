@@ -1,23 +1,28 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, MapPin, Users, Bed, Check, Flame, Droplet, Wind } from "lucide-react";
+import {
+  ArrowLeft,
+  MapPin,
+  Users,
+  Bed,
+  Check,
+  Mountain,
+  Triangle,
+  Compass,
+} from "lucide-react";
 import { ROOM_IMAGES } from "../data/site";
 import { useProperty } from "../hooks/useProperties";
 
 const ROOM_VISUALS = {
-  fuoco: { icon: Flame, color: "bg-fuoco", image: ROOM_IMAGES.fuoco },
-  acqua: { icon: Droplet, color: "bg-acqua", image: ROOM_IMAGES.acqua },
-  aria: { icon: Wind, color: "bg-stone", image: ROOM_IMAGES.aria },
+  argatone: { icon: Mountain, color: "bg-fuoco", image: ROOM_IMAGES.argatone },
+  terratta: { icon: Triangle, color: "bg-acqua", image: ROOM_IMAGES.terratta },
+  montagnagrande: { icon: Mountain, color: "bg-stone", image: ROOM_IMAGES.montagnagrande },
 };
 
 function PropertyHeroSection({ property }) {
   return (
     <section className="relative h-[60svh] min-h-[420px] w-full overflow-hidden bg-ink">
-      <img
-        src={property.image}
-        alt={property.name}
-        className="w-full h-full object-cover"
-      />
+      <img src={property.image} alt={property.name} className="w-full h-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 max-w-7xl mx-auto px-6 md:px-10 lg:px-16 pb-12 text-parchment">
         <Link
@@ -30,9 +35,7 @@ function PropertyHeroSection({ property }) {
         <div className="mt-4 flex items-center gap-2 overline text-parchment/80">
           <MapPin size={12} /> {property.location}
         </div>
-        <h1 className="mt-3 font-serif text-5xl md:text-7xl leading-[0.95]">
-          {property.name}
-        </h1>
+        <h1 className="mt-3 font-serif text-5xl md:text-7xl leading-[0.95]">{property.name}</h1>
       </div>
     </section>
   );
@@ -49,12 +52,59 @@ function Quick({ label, value, icon }) {
   );
 }
 
+function PricingTable({ tiers }) {
+  return (
+    <div className="mt-10 border-t border-stone pt-6">
+      <span className="overline text-ink/60">Tariffe per ospiti</span>
+      <div className="mt-4 divide-y divide-stone">
+        {tiers.map((t) => (
+          <div
+            key={t.guests}
+            className="flex items-baseline justify-between py-3"
+            data-testid={`pricing-tier-${t.guests}`}
+          >
+            <span className="font-serif text-xl text-ink/80">{t.label}</span>
+            <span className="font-serif text-3xl text-forest">
+              €{t.price}
+              <span className="text-base text-ink/60 font-sans"> / notte</span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-ink/60 mt-3">Soggiorno minimo 2 notti.</p>
+    </div>
+  );
+}
+
+function SinglePriceBox({ price, maxGuests }) {
+  return (
+    <div className="mt-10 border-t border-stone pt-6">
+      <span className="overline text-ink/60">Tariffa</span>
+      <div className="mt-2 font-serif text-4xl md:text-5xl text-forest">
+        €{price}
+        <span className="text-xl text-ink/60 font-sans"> / notte</span>
+      </div>
+      <p className="text-sm text-ink/60 mt-1">
+        Per l'intero appartamento, fino a {maxGuests} ospiti. Soggiorno minimo 2 notti.
+      </p>
+    </div>
+  );
+}
+
 function PropertySidebar({ property }) {
   return (
     <div className="col-span-12 md:col-span-4 md:col-start-9 space-y-6">
       <Quick label="Tipo" value={property.type} />
-      <Quick label="Ospiti" value={`Fino a ${property.max_guests}`} icon={<Users size={14} />} />
-      <Quick label="Camere" value={property.rooms.length} icon={<Bed size={14} />} />
+      <Quick
+        label="Ospiti"
+        value={`Fino a ${property.max_guests}`}
+        icon={<Users size={14} />}
+      />
+      <Quick
+        label="Camere"
+        value={property.rooms.length}
+        icon={<Bed size={14} />}
+      />
       <div>
         <span className="overline text-ink/60">Servizi</span>
         <ul className="mt-3 space-y-2 text-ink/80">
@@ -89,6 +139,7 @@ function PropertySidebar({ property }) {
 }
 
 function PropertyDescription({ property }) {
+  const paragraphs = (property.description || "").split("\n\n");
   return (
     <section className="py-20 md:py-28 bg-parchment">
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16 grid grid-cols-12 gap-10">
@@ -97,20 +148,32 @@ function PropertyDescription({ property }) {
           <p className="mt-6 font-serif text-2xl md:text-3xl text-ink/90 leading-snug">
             {property.short_description}
           </p>
-          <p className="mt-6 text-ink/70 leading-relaxed">{property.description}</p>
+          <div className="mt-6 space-y-5 text-ink/70 leading-relaxed">
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
 
-          {property.price_per_night && (
+          {property.how_to_arrive && (
             <div className="mt-10 border-t border-stone pt-6">
-              <span className="overline text-ink/60">Tariffa</span>
-              <div className="mt-2 font-serif text-4xl md:text-5xl text-forest">
-                €{property.price_per_night}
-                <span className="text-xl text-ink/60 font-sans"> / notte</span>
-              </div>
-              <p className="text-sm text-ink/60 mt-1">
-                Per l'intero appartamento, fino a {property.max_guests} ospiti.
-                Soggiorno minimo 2 notti.
+              <span className="overline text-terracotta flex items-center gap-2">
+                <Compass size={14} /> Come arrivare
+              </span>
+              <p className="mt-3 text-ink/80 leading-relaxed">
+                {property.how_to_arrive}
               </p>
             </div>
+          )}
+
+          {property.pricing_tiers && property.pricing_tiers.length > 0 ? (
+            <PricingTable tiers={property.pricing_tiers} />
+          ) : (
+            property.price_per_night && (
+              <SinglePriceBox
+                price={property.price_per_night}
+                maxGuests={property.max_guests}
+              />
+            )
           )}
         </div>
         <PropertySidebar property={property} />
@@ -185,7 +248,10 @@ function RoomTile({ room, fallbackImage }) {
         <span className="overline text-ink/60">{room.type}</span>
       </div>
       <h3 className="mt-3 font-serif text-3xl text-forest">{room.name}</h3>
-      <p className="mt-2 text-ink/70 text-sm leading-relaxed flex-1">{room.description}</p>
+      {room.mountain_meta && (
+        <div className="mt-1 overline text-terracotta">{room.mountain_meta}</div>
+      )}
+      <p className="mt-3 text-ink/70 text-sm leading-relaxed flex-1">{room.description}</p>
       <div className="mt-4 flex items-center justify-between text-xs">
         <span className="text-ink/60">
           {room.beds} {room.beds === 1 ? "letto" : "letti"}
@@ -207,7 +273,7 @@ function PropertyRoomsList({ property }) {
           <div className="col-span-12 md:col-span-7">
             <span className="overline text-terracotta">Le camere</span>
             <h2 className="mt-6 font-serif text-4xl md:text-5xl text-forest">
-              Tre stanze, <em className="font-light">tre elementi.</em>
+              Tre stanze, <em className="font-light">tre montagne.</em>
             </h2>
           </div>
         </div>

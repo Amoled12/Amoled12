@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 4 content update for CaseVacanzeAbruzzo. Updated /app/backend/tests/backend_test.py (replaced stale fuoco/acqua/aria assertions and montenero price_per_night=110 check with new argatone/terratta/montagnagrande + pricing_tiers assertions). Ran 18 pytest tests against public URL — all 18 pass. Ran Playwright UI test on home, /case/la-villetta, /case/montenero — all expected content, room blocks, pricing tiers, gallery (5 images), 'Come arrivare' (Cocullo), description keywords (PNALM, Lago di San Domenico, Pantano della Zittola, cavallo pentro), and 'Fino a 4' sidebar verified. Booking dropdown shows the 3 new room options with prices €90/€80/€60.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {
+        "flow": "Booking form initial room state",
+        "issue": "useBookingForm.js initialises `useState(\"fuoco\")` which is a stale legacy id. The controlled <select> visually falls back to the first option (Argatone) but internal state remains 'fuoco' until the user explicitly changes the dropdown. Submitting the form WITHOUT touching the room select will POST room_id='fuoco' to /api/bookings. Backend accepts it (no room_id validation), so an incorrect room is recorded.",
+        "affected_selectors": ["useBookingForm.js line 49: const [room, setRoom] = useState(\"fuoco\")"]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix /app/frontend/src/hooks/useBookingForm.js line 49: change useState(\"fuoco\") to useState(\"argatone\") so the initial room state matches the visible default option and bookings without explicit dropdown interaction are recorded correctly."
+  ],
+  "critical_code_review_comments": [
+    "useBookingForm.js still references legacy room id 'fuoco' in initial state — only place left from the rename; should be 'argatone'.",
+    "Backend POST /api/bookings does not validate that room_id belongs to property_id. Consider validating room_id against PROPERTIES[property_id].rooms ids to prevent stale/invalid room ids from being persisted.",
+    "PropertyPage.jsx ROOM_VISUALS uses Tailwind classes bg-fuoco and bg-acqua which are likely legacy theme tokens after the room rename — confirm tailwind.config still defines these or update to neutral names."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "seed_data_creation": "TEST_-prefixed bookings and contacts created in mongo via API (cleanup not required, prefixed for easy identification).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All review-request items verified. The only remaining issue is a small stale state default in useBookingForm.js (useState('fuoco')). Main agent can self-test after the one-line fix. Backend test suite is up to date with 18 passing tests covering the new la-villetta rooms, montenero pricing_tiers, how_to_arrive, gallery=5, description keywords, booking notify_email, min-nights 2 validation, and contacts CRUD."
+}

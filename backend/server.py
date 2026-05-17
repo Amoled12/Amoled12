@@ -75,88 +75,181 @@ class Contact(BaseModel):
 # ------------------ Static data ------------------
 
 VILLETTA_IMAGES = {
-    "fuoco": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
-    "acqua": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
-    "aria": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
+    "argatone": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
+    "terratta": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
+    "montagnagrande": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
     "stairs": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/7dviz8ai_photo_2026-05-16_12-26-25.jpg",
     "fireplace": "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/ner73ajc_photo_2026-05-16_12-26-32.jpg",
 }
+
+VILLALAGO_DESCRIPTION = (
+    "Due camere doppie e una camera con divano letto, con uso comune di cucina e "
+    "soggiorno, nell'incantevole paese di Villalago, che ospita la Riserva Naturale "
+    "Regionale Lago di San Domenico e Lago Pio, nell'alta Valle del Sagittario. "
+    "Si raggiunge da Sulmona dopo la panoramicissima strada delle Gole del Sagittario.\n\n"
+    "L'abitazione è vicinissima allo splendido lago di San Domenico e all'Eremo che "
+    "dà il nome a questo lago montano, raggiungibili con una facile escursione. "
+    "Siamo anche a pochi minuti dal meraviglioso paese di Scanno e dal suo omonimo "
+    "lago, dove in estate ci si può rinfrescare con un bagno rigenerante.\n\n"
+    "Ci si trova immersi in un contesto naturale unico, con paesaggi indimenticabili. "
+    "Sarà molto facile osservare branchi di cervi in natura, anche dalla finestra "
+    "della propria camera. Villalago è infatti nel territorio del Parco Nazionale "
+    "d'Abruzzo, Lazio e Molise (PNALM), in provincia dell'Aquila: il borgo, noto per "
+    "il lago di San Domenico e il lago Pio, è circondato dalle montagne del parco. "
+    "Svariate sono le escursioni naturalistiche che si possono effettuare in "
+    "quest'area, e Villalago sarà il vostro campo base ideale."
+)
+
+MONTENERO_DESCRIPTION = (
+    "Intero appartamento con cucina e soggiorno a Montenero Val Cocchiara, "
+    "suggestivo borgo medievale nel cuore dell'Appennino molisano, noto per il "
+    "“Pantano”, un'area umida naturale dove sorge il torrente della Zittola e dove "
+    "pascolano cavalli allo stato brado.\n\n"
+    "Il Pantano della Zittola è un'estesa zona umida di grande valore naturalistico, "
+    "alimentata da 25 sorgenti perenni. È famoso per la presenza del cavallo pentro, "
+    "una razza autoctona che vive allo stato brado.\n\n"
+    "L'abitazione è al centro del borgo, in zona senza traffico veicolare: si "
+    "parcheggia nella piazza centrale e si cammina per circa cento metri per "
+    "raggiungere casa. Montenero Val Cocchiara offre un'esperienza di immersione "
+    "nella natura incontaminata e nel silenzio, ideale per gli amanti della natura "
+    "e delle attività a piedi e a cavallo. Raggiungibile da Castel di Sangro in 5 "
+    "minuti di auto, si entra in un mondo appartato, fuori dai circuiti turistici "
+    "di massa, in una tranquillità quasi inaspettata."
+)
 
 PROPERTIES: List[Dict[str, Any]] = [
     {
         "id": "la-villetta",
         "name": "La Villetta",
         "location": "Villalago (AQ)",
-        "type": "Casa indipendente su 2 piani",
+        "type": "Casa su 2 piani · Camere con cucina e soggiorno in comune",
         "email": "prenotazioni@villalago.bedbreakfastguida.it",
-        "short_description": "Una villetta in pietra immersa nel cuore del Parco Nazionale d'Abruzzo, a pochi passi dal lago di Scanno.",
-        "description": "La Villetta è una casa accogliente disposta su due piani, situata nel borgo storico di Villalago. Tre camere ispirate agli elementi della natura accolgono i nostri ospiti: Fuoco, Acqua e Aria. Soggiorno con camino, scala interna in legno, vista sui monti Marsicani.",
-        "max_guests": 5,
+        "short_description": (
+            "Due camere doppie e una camera con divano letto matrimoniale, "
+            "uso comune di cucina e soggiorno con camino, nel cuore del PNALM "
+            "a pochi passi dal lago di San Domenico e da Scanno."
+        ),
+        "description": VILLALAGO_DESCRIPTION,
+        "how_to_arrive": (
+            "Per chi arriva da Roma o da Pescara: uscita autostradale Cocullo, "
+            "proseguendo in direzione Anversa degli Abruzzi e poi Villalago."
+        ),
+        "max_guests": 7,
         "rooms": [
             {
-                "id": "fuoco",
-                "name": "Fuoco",
-                "type": "Matrimoniale",
+                "id": "argatone",
+                "name": "Argatone",
+                "mountain_meta": "Monte Argatone — 2.149 m, Marsicani",
+                "type": "Camera doppia matrimoniale",
                 "beds": 2,
-                "description": "La camera Fuoco accoglie con un letto matrimoniale in ottone, copriletto rosso a motivi tradizionali e mobili d'epoca. Luce calda, atmosfera intima.",
-                "price_per_night": None,
+                "description": (
+                    "Camera doppia con letto matrimoniale in ottone, copriletto "
+                    "tradizionale rosso e mobili d'epoca. Luce calda, atmosfera "
+                    "intima. Prende il nome dal Monte Argatone, una delle cime "
+                    "più imponenti dei Marsicani."
+                ),
+                "price_per_night": 90,
                 "amenities": ["WiFi", "Riscaldamento", "Letto matrimoniale", "Bagno condiviso"],
-                "image": VILLETTA_IMAGES["fuoco"],
+                "image": VILLETTA_IMAGES["argatone"],
             },
             {
-                "id": "acqua",
-                "name": "Acqua",
-                "type": "Matrimoniale",
+                "id": "terratta",
+                "name": "Terratta",
+                "mountain_meta": "Monte Terratta — 2.208 m, Marsicani",
+                "type": "Camera doppia matrimoniale",
                 "beds": 2,
-                "description": "La camera Acqua ha letto matrimoniale in ferro battuto, tendaggi color oro, balconcino con vista sul verde. Ambiente tranquillo, ideale per il riposo.",
-                "price_per_night": None,
+                "description": (
+                    "Camera doppia con letto matrimoniale in ferro battuto, "
+                    "tessuti decorati color oro e balconcino sul verde. Tranquilla "
+                    "e luminosa. Dedicata al Monte Terratta, una delle vette "
+                    "che dominano il Lago di Scanno."
+                ),
+                "price_per_night": 80,
                 "amenities": ["WiFi", "Riscaldamento", "Balconcino", "Bagno condiviso"],
-                "image": VILLETTA_IMAGES["acqua"],
+                "image": VILLETTA_IMAGES["terratta"],
             },
             {
-                "id": "aria",
-                "name": "Aria",
-                "type": "Singola",
-                "beds": 1,
-                "description": "La camera Aria è luminosa, con porta-finestra sul giardino e tendaggi arancioni. Letto singolo + lettino aggiuntivo su richiesta.",
-                "price_per_night": None,
-                "amenities": ["WiFi", "Riscaldamento", "Vista giardino", "Bagno condiviso"],
-                "image": VILLETTA_IMAGES["aria"],
+                "id": "montagnagrande",
+                "name": "Montagna Grande",
+                "mountain_meta": "Montagna Grande di Villalago — 1.773 m",
+                "type": "Letto singolo + divano letto matrimoniale · fino a 3 ospiti",
+                "beds": 3,
+                "description": (
+                    "Camera luminosa con porta-finestra sul giardino, dotata di "
+                    "letto singolo e divano letto matrimoniale. Ideale per coppie, "
+                    "piccoli gruppi o viaggiatori singoli. Su valutazione, il "
+                    "letto singolo può essere spostato in una camera doppia "
+                    "per chi viaggia in famiglia."
+                ),
+                "price_per_night": 60,
+                "amenities": ["WiFi", "Riscaldamento", "Vista giardino", "Divano letto matrimoniale", "Bagno condiviso"],
+                "image": VILLETTA_IMAGES["montagnagrande"],
             },
         ],
-        "amenities": ["WiFi gratuito", "Riscaldamento", "Cucina attrezzata", "Camino", "Parcheggio nelle vicinanze", "Casa su 2 piani"],
+        "amenities": [
+            "WiFi gratuito",
+            "Riscaldamento",
+            "Cucina attrezzata (uso comune)",
+            "Soggiorno con camino",
+            "Parcheggio nelle vicinanze",
+            "Casa su 2 piani",
+            "Nel cuore del PNALM",
+            "Avvistamento cervi possibile",
+        ],
         "image": "https://images.unsplash.com/photo-1760681555936-9ed26729ff92?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxpdGFsaWFuJTIwc3RvbmUlMjBob3VzZSUyMHJ1c3RpY3xlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85",
         "gallery": [
             VILLETTA_IMAGES["fireplace"],
             VILLETTA_IMAGES["stairs"],
-            VILLETTA_IMAGES["fuoco"],
-            VILLETTA_IMAGES["acqua"],
-            VILLETTA_IMAGES["aria"],
+            VILLETTA_IMAGES["argatone"],
+            VILLETTA_IMAGES["terratta"],
+            VILLETTA_IMAGES["montagnagrande"],
         ],
     },
     {
         "id": "montenero",
         "name": "Appartamento Montenero",
-        "location": "Montenero Valcocchiara (IS)",
-        "type": "Appartamento intero",
+        "location": "Montenero Val Cocchiara (IS)",
+        "type": "Appartamento intero · cucina e soggiorno",
         "email": "prenotazioni@montenero.bedbreakfastguida.it",
-        "short_description": "Un appartamento intero con vista montagna nel borgo molisano di Montenero Valcocchiara.",
-        "description": "Appartamento intero affittato come unità unica, con una camera matrimoniale e possibilità di aggiungere due letti singoli per un totale di 3 posti letto. Vista montagna diretta e parcheggio comodo sulla piazzetta del borgo.",
-        "max_guests": 3,
+        "short_description": (
+            "Appartamento intero nel cuore del borgo medievale, a 5 minuti da "
+            "Castel di Sangro. Affaccio sul Pantano della Zittola e sui cavalli "
+            "pentri allo stato brado."
+        ),
+        "description": MONTENERO_DESCRIPTION,
+        "max_guests": 4,
         "rooms": [
             {
-                "id": "matrimoniale",
-                "name": "Camera matrimoniale + 2 letti aggiuntivi",
-                "type": "Matrimoniale + 2 singoli (opzionali)",
-                "beds": 3,
-                "description": "La camera principale è matrimoniale; su richiesta vengono aggiunti due letti singoli per ospitare fino a 3 persone in totale.",
-                "price_per_night": 110,
-                "amenities": ["WiFi", "Vista montagna", "Parcheggio sulla piazzetta", "Riscaldamento"],
+                "id": "appartamento-intero",
+                "name": "Appartamento intero",
+                "type": "Camera matrimoniale + 2 letti singoli aggiuntivi",
+                "beds": 4,
+                "description": (
+                    "Camera matrimoniale principale; su richiesta vengono aggiunti "
+                    "uno o due letti singoli per ospitare fino a 4 persone in totale. "
+                    "Cucina e soggiorno indipendenti."
+                ),
+                "price_per_night": 120,
+                "amenities": ["WiFi", "Vista montagna", "Cucina indipendente", "Riscaldamento"],
             }
         ],
-        "amenities": ["WiFi gratuito", "Riscaldamento", "Vista montagna", "Parcheggio sulla piazzetta", "Cucina attrezzata", "Appartamento intero"],
+        "pricing_tiers": [
+            {"guests": 2, "price": 120, "label": "2 ospiti"},
+            {"guests": 3, "price": 150, "label": "3 ospiti"},
+            {"guests": 4, "price": 180, "label": "4 ospiti"},
+        ],
+        "amenities": [
+            "WiFi gratuito",
+            "Riscaldamento",
+            "Vista montagna",
+            "Parcheggio sulla piazzetta",
+            "Cucina attrezzata",
+            "Appartamento intero",
+            "Borgo senza traffico (~100 m a piedi)",
+            "A 5 minuti da Castel di Sangro",
+        ],
         "image": "https://images.unsplash.com/photo-1759062012140-b6bec419fde8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwxfHxpdGFsaWFuJTIwc3RvbmUlMjBob3VzZSUyMHJ1c3RpY3xlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85",
-        "price_per_night": 110,
+        "price_per_night": 120,
         "gallery": [],
     },
 ]

@@ -30,13 +30,13 @@ export const HERO = {
 export const ESCURSIONISMO_IMAGE =
   "https://images.unsplash.com/photo-1686644639739-9e22b9d49b1f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxoaWtlcnMlMjBtb3VudGFpbiUyMG5hdHVyZXxlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85";
 
-// Real photos from La Villetta - Villalago
+// Real photos from La Villetta - Villalago. Keys match room ids.
 export const ROOM_IMAGES = {
-  fuoco:
+  argatone:
     "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
-  acqua:
+  terratta:
     "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
-  aria:
+  montagnagrande:
     "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
 };
 
@@ -53,18 +53,18 @@ export const VILLETTA_GALLERY = [
   },
   {
     src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
-    alt: "Camera Fuoco - letto matrimoniale in ottone",
-    caption: "Camera Fuoco",
+    alt: "Camera Argatone - letto matrimoniale in ottone",
+    caption: "Camera Argatone",
   },
   {
     src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
-    alt: "Camera Acqua - tessuti decorati e luce dorata",
-    caption: "Camera Acqua",
+    alt: "Camera Terratta - tessuti decorati e luce dorata",
+    caption: "Camera Terratta",
   },
   {
     src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
-    alt: "Camera Aria - luminosa con porta-finestra sul giardino",
-    caption: "Camera Aria",
+    alt: "Camera Montagna Grande - luminosa con porta-finestra sul giardino",
+    caption: "Camera Montagna Grande",
   },
 ];
 
