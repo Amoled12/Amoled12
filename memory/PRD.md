@@ -87,6 +87,16 @@ Email prenotazioni: `prenotazioni@bedbreakfastguida.it`
 - ✅ Bug fix: state iniziale del booking form aggiornato da `"fuoco"` a `"argatone"` (segnalato da testing agent)
 - ✅ Testing iter 4: 18/18 pytest + Playwright frontend → 100% pass + bug fix verificato
 
+## Sezione Escursioni — narrativa estesa (17 Mag 2026 — sera)
+- ✅ Sezione "Escursioni" riprogettata come long-form editoriale con 5 blocchi:
+  1. **Intro** — Servizio su richiesta + qualifica "Accompagnatore di Media Montagna · Maestro di Escursionismo" iscritto al Collegio delle Guide Alpine d'Abruzzo
+  2. **Narrativa** — I tre Parchi Nazionali (Maiella, Gran Sasso, Marsicani · PNALM) con foto sentiero
+  3. **Pull quote serif italico** — "Mettere un passo dopo l'altro…"
+  4. **Incontri ravvicinati** — Camoscio Appenninico, Capriolo, Aquila Reale (con icone, `data-testid="wildlife-*"`)
+  5. **Itinerari simbolo** — 4 classici (Monte Amaro, Val di Rose, Corno Grande, Lago di Scanno)
+  6. **Closing** — "Abruzzo, Forte e Gentile" + CTA `Richiedi un'escursione`
+- ✅ Lint pulito su tutto il codice
+
 ## Backlog / Next Tasks (P0/P1/P2)
 **P0 — Da sostituire prima della messa online**
 - Numero telefono reale (placeholder `+39 000 000 0000`)
