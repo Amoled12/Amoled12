@@ -65,6 +65,18 @@ function PropertySidebar({ property }) {
           ))}
         </ul>
       </div>
+      {property.email && (
+        <div className="border-t border-stone pt-3">
+          <div className="overline text-ink/60">Email diretta</div>
+          <a
+            href={`mailto:${property.email}`}
+            className="mt-1 font-serif text-base text-forest hover:text-terracotta break-all block"
+            data-testid="property-email-link"
+          >
+            {property.email}
+          </a>
+        </div>
+      )}
       <Link
         to="/#prenota"
         data-testid="property-cta-prenota"
@@ -96,6 +108,7 @@ function PropertyDescription({ property }) {
               </div>
               <p className="text-sm text-ink/60 mt-1">
                 Per l'intero appartamento, fino a {property.max_guests} ospiti.
+                Soggiorno minimo 2 notti.
               </p>
             </div>
           )}
@@ -106,17 +119,64 @@ function PropertyDescription({ property }) {
   );
 }
 
+function PropertyGallery({ gallery, propertyName }) {
+  if (!gallery || gallery.length === 0) return null;
+  return (
+    <section className="py-20 md:py-28 bg-parchment border-t border-stone">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+        <div className="grid grid-cols-12 gap-6 mb-12">
+          <div className="col-span-12 md:col-span-7">
+            <span className="overline text-terracotta">Galleria</span>
+            <h2 className="mt-6 font-serif text-4xl md:text-5xl text-forest">
+              Uno sguardo
+              <br />
+              <em className="font-light">dentro casa.</em>
+            </h2>
+          </div>
+        </div>
+        <div className="grid grid-cols-12 gap-3 md:gap-5">
+          {gallery.map((src, i) => {
+            const layouts = [
+              "col-span-12 md:col-span-7 aspect-[16/10]",
+              "col-span-12 md:col-span-5 aspect-[4/5]",
+              "col-span-6 md:col-span-4 aspect-square",
+              "col-span-6 md:col-span-4 aspect-square",
+              "col-span-12 md:col-span-4 aspect-square",
+            ];
+            const layout = layouts[i] || "col-span-12 md:col-span-4 aspect-square";
+            return (
+              <div
+                key={src}
+                className={`img-zoom overflow-hidden ${layout}`}
+                data-testid={`gallery-img-${i}`}
+              >
+                <img
+                  src={src}
+                  alt={`${propertyName} foto ${i + 1}`}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function RoomTile({ room, fallbackImage }) {
   const visual = ROOM_VISUALS[room.id] || {
     icon: Bed,
     color: "bg-forest",
-    image: fallbackImage,
+    image: room.image || fallbackImage,
   };
   const Icon = visual.icon;
+  const img = room.image || visual.image;
   return (
     <div className="bg-parchment p-6 md:p-8 flex flex-col" data-testid={`detail-room-${room.id}`}>
       <div className="aspect-[4/3] overflow-hidden">
-        <img src={visual.image} alt={`Camera ${room.name}`} className="w-full h-full object-cover" />
+        <img src={img} alt={`Camera ${room.name}`} className="w-full h-full object-cover" />
       </div>
       <div className="mt-5 flex items-center gap-3">
         <span className={`w-9 h-9 ${visual.color} text-parchment flex items-center justify-center`}>
@@ -188,6 +248,7 @@ export default function PropertyPage() {
       <PropertyHeroSection property={property} />
       <PropertyDescription property={property} />
       <PropertyRoomsList property={property} />
+      <PropertyGallery gallery={property.gallery} propertyName={property.name} />
     </article>
   );
 }

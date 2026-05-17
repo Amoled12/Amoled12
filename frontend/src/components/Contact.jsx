@@ -1,9 +1,9 @@
 import React from "react";
-import { Mail, Phone, MapPin, Loader2, Check, AlertTriangle } from "lucide-react";
+import { Mail, Phone, MapPin, Loader2, Check, AlertTriangle, MessageCircle } from "lucide-react";
 import { SITE } from "../data/site";
 import { useContactForm } from "../hooks/useContactForm";
 
-function ContactBlock({ icon, label, value, href, testid }) {
+function ContactBlock({ icon, label, value, href, testid, target }) {
   const inner = (
     <div className="flex items-start gap-4">
       <span className="w-10 h-10 border border-forest/30 flex items-center justify-center text-forest shrink-0">
@@ -11,12 +11,18 @@ function ContactBlock({ icon, label, value, href, testid }) {
       </span>
       <div>
         <div className="overline text-ink/60">{label}</div>
-        <div className="mt-1 font-serif text-2xl text-forest break-all">{value}</div>
+        <div className="mt-1 font-serif text-xl md:text-2xl text-forest break-all">{value}</div>
       </div>
     </div>
   );
   return href ? (
-    <a href={href} data-testid={testid} className="block group">
+    <a
+      href={href}
+      data-testid={testid}
+      className="block group"
+      target={target}
+      rel={target === "_blank" ? "noopener noreferrer" : undefined}
+    >
       {inner}
     </a>
   ) : (
@@ -26,20 +32,41 @@ function ContactBlock({ icon, label, value, href, testid }) {
 
 function ContactInfoColumn() {
   return (
-    <div className="col-span-12 md:col-span-5 lg:col-span-4 space-y-10">
-      <ContactBlock
-        icon={<Mail size={20} />}
-        label="Email"
-        value={SITE.email}
-        href={`mailto:${SITE.email}`}
-        testid="contact-info-email"
-      />
+    <div className="col-span-12 md:col-span-5 lg:col-span-4 space-y-8">
+      <div>
+        <span className="overline text-ink/60">Email per prenotazioni</span>
+        <div className="mt-4 space-y-5">
+          <ContactBlock
+            icon={<Mail size={20} />}
+            label="Villalago — La Villetta"
+            value={SITE.emails.villalago}
+            href={`mailto:${SITE.emails.villalago}`}
+            testid="contact-info-email-villalago"
+          />
+          <ContactBlock
+            icon={<Mail size={20} />}
+            label="Montenero V. — Appartamento"
+            value={SITE.emails.montenero}
+            href={`mailto:${SITE.emails.montenero}`}
+            testid="contact-info-email-montenero"
+          />
+        </div>
+      </div>
+
       <ContactBlock
         icon={<Phone size={20} />}
         label="Telefono"
         value={SITE.phone}
-        href={`tel:${SITE.phone}`}
+        href={`tel:${SITE.phoneTel}`}
         testid="contact-info-phone"
+      />
+      <ContactBlock
+        icon={<MessageCircle size={20} />}
+        label="WhatsApp"
+        value={SITE.whatsappDisplay}
+        href={`https://wa.me/${SITE.whatsapp}`}
+        testid="contact-info-whatsapp"
+        target="_blank"
       />
       <ContactBlock
         icon={<MapPin size={20} />}

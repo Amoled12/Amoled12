@@ -21,6 +21,12 @@ def client():
 
 # --- Properties ---
 class TestProperties:
+    def test_root_min_nights(self, client):
+        r = client.get(f"{API}/", timeout=15)
+        assert r.status_code == 200
+        d = r.json()
+        assert d.get("min_nights") == 2
+
     def test_list_properties(self, client):
         r = client.get(f"{API}/properties", timeout=15)
         assert r.status_code == 200
@@ -30,6 +36,15 @@ class TestProperties:
         ids = [p["id"] for p in data]
         assert "la-villetta" in ids
         assert "montenero" in ids
+        prop_map = {p["id"]: p for p in data}
+        assert prop_map["la-villetta"]["email"] == "prenotazioni@villalago.bedbreakfastguida.it"
+        assert prop_map["montenero"]["email"] == "prenotazioni@montenero.bedbreakfastguida.it"
+        # la-villetta gallery has 5 images
+        gallery = prop_map["la-villetta"].get("gallery", [])
+        assert isinstance(gallery, list)
+        assert len(gallery) == 5
+        for g in gallery:
+            assert isinstance(g, str) and g.startswith("http")
 
     def test_get_la_villetta(self, client):
         r = client.get(f"{API}/properties/la-villetta", timeout=15)
@@ -74,6 +89,41 @@ class TestBookings:
         assert d["property_id"] == "la-villetta"
         assert d["check_in"] == check_in
         assert d["status"] == "pending"
+        assert d.get("notify_email") == "prenotazioni@villalago.bedbreakfastguida.it"
+
+    def test_create_booking_montenero_notify_email(self, client):
+        check_in = (date.today() + timedelta(days=20)).isoformat()
+        check_out = (date.today() + timedelta(days=23)).isoformat()
+        payload = {
+            "property_id": "montenero",
+            "check_in": check_in,
+            "check_out": check_out,
+            "guests": 2,
+            "full_name": "TEST_Luigi",
+            "email": "TEST_luigi@example.com",
+        }
+        r = client.post(f"{API}/bookings", json=payload, timeout=15)
+        assert r.status_code in (200, 201), r.text
+        d = r.json()
+        assert d.get("notify_email") == "prenotazioni@montenero.bedbreakfastguida.it"
+
+    def test_booking_min_nights_one_night_rejected(self, client):
+        check_in = (date.today() + timedelta(days=30)).isoformat()
+        check_out = (date.today() + timedelta(days=31)).isoformat()
+        payload = {
+            "property_id": "la-villetta",
+            "check_in": check_in,
+            "check_out": check_out,
+            "guests": 2,
+            "full_name": "TEST_X",
+            "email": "TEST_x@example.com",
+        }
+        r = client.post(f"{API}/bookings", json=payload, timeout=15)
+        assert r.status_code == 400
+        body = r.json()
+        detail = body.get("detail", "")
+        assert "2 notti" in detail or "minimo" in detail
+
 
     def test_booking_invalid_dates(self, client):
         check_in = (date.today() + timedelta(days=12)).isoformat()

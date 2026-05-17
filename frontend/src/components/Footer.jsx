@@ -11,9 +11,11 @@ export default function Footer() {
         <div className="grid grid-cols-12 gap-10">
           <div className="col-span-12 md:col-span-5">
             <div className="font-serif text-4xl md:text-5xl leading-tight">
-              Guida<span className="italic font-light"> Escursionismo</span>
+              Case<span className="italic font-light"> Vacanze</span> Abruzzo
             </div>
-            <div className="mt-2 overline text-terracotta">Case Vacanze Abruzzo</div>
+            <div className="mt-2 overline text-terracotta">
+              {SITE.domain}
+            </div>
             <p className="mt-6 text-parchment/70 max-w-md leading-relaxed">
               Camminate guidate e ospitalità autentica tra Abruzzo e Molise.
               Villalago e Montenero Valcocchiara — due case in pietra, una sola
@@ -34,25 +36,41 @@ export default function Footer() {
 
           <div className="col-span-6 md:col-span-3">
             <div className="overline text-parchment/50 mb-5">Contatti</div>
-            <ul className="space-y-3 text-parchment/85">
+            <ul className="space-y-3 text-parchment/85 text-sm">
               <li>
-                <a href={`mailto:${SITE.email}`} className="hover:text-terracotta transition-colors break-all" data-testid="footer-email">
-                  {SITE.email}
+                <div className="overline text-parchment/50 text-[10px] mb-1">Villalago</div>
+                <a href={`mailto:${SITE.emails.villalago}`} className="hover:text-terracotta transition-colors break-all" data-testid="footer-email-villalago">
+                  {SITE.emails.villalago}
                 </a>
               </li>
               <li>
-                <a href={`tel:${SITE.phone}`} className="hover:text-terracotta transition-colors" data-testid="footer-phone">
+                <div className="overline text-parchment/50 text-[10px] mb-1">Montenero</div>
+                <a href={`mailto:${SITE.emails.montenero}`} className="hover:text-terracotta transition-colors break-all" data-testid="footer-email-montenero">
+                  {SITE.emails.montenero}
+                </a>
+              </li>
+              <li className="pt-2">
+                <a href={`tel:${SITE.phoneTel}`} className="hover:text-terracotta transition-colors" data-testid="footer-phone">
                   {SITE.phone}
                 </a>
               </li>
-              <li className="text-parchment/65">Villalago (AQ)</li>
-              <li className="text-parchment/65">Montenero Valcocchiara (IS)</li>
+              <li>
+                <a
+                  href={`https://wa.me/${SITE.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-terracotta transition-colors"
+                  data-testid="footer-whatsapp"
+                >
+                  WhatsApp
+                </a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-16 pt-6 border-t border-parchment/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs uppercase tracking-[0.2em] text-parchment/50">
-          <div>© {new Date().getFullYear()} Guida Escursionismo · Case Vacanze Abruzzo</div>
+          <div>© {new Date().getFullYear()} {SITE.domain}</div>
           <div>Abruzzo, Forte e Gentile.</div>
         </div>
       </div>

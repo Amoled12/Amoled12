@@ -1,12 +1,22 @@
 import { useState, useCallback } from "react";
 import axios from "axios";
-import { format } from "date-fns";
+import { format, differenceInCalendarDays } from "date-fns";
+import { SITE } from "../data/site";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const MIN_NIGHTS = SITE.minNights;
 
 export const PROPERTY_OPTIONS = [
-  { value: "la-villetta", label: "La Villetta — Villalago" },
-  { value: "montenero", label: "Appartamento — Montenero Valcocchiara" },
+  {
+    value: "la-villetta",
+    label: "La Villetta — Villalago",
+    email: SITE.emails.villalago,
+  },
+  {
+    value: "montenero",
+    label: "Appartamento — Montenero Valcocchiara",
+    email: SITE.emails.montenero,
+  },
 ];
 
 export const ROOM_OPTIONS = {
@@ -14,7 +24,6 @@ export const ROOM_OPTIONS = {
     { value: "fuoco", label: "Camera Fuoco (matrimoniale)" },
     { value: "acqua", label: "Camera Acqua (matrimoniale)" },
     { value: "aria", label: "Camera Aria (singola)" },
-    { value: "tutta", label: "Tutta la villetta" },
   ],
   montenero: [
     { value: "appartamento-intero", label: "Appartamento intero (3 posti letto)" },
@@ -24,6 +33,10 @@ export const ROOM_OPTIONS = {
 function validateBooking({ range, name, email }) {
   if (!range?.from || !range?.to) {
     return "Seleziona le date di check-in e check-out.";
+  }
+  const nights = differenceInCalendarDays(range.to, range.from);
+  if (nights < MIN_NIGHTS) {
+    return `Il soggiorno minimo è di ${MIN_NIGHTS} notti.`;
   }
   if (!name || !email) {
     return "Nome ed email sono obbligatori.";
@@ -94,9 +107,13 @@ export function useBookingForm() {
     [property, room, range, guests, name, email, phone, message, reset],
   );
 
+  const targetEmail =
+    PROPERTY_OPTIONS.find((p) => p.value === property)?.email || SITE.email;
+
   return {
-    state: { property, room, range, guests, name, email, phone, message, status, errorMsg },
+    state: { property, room, range, guests, name, email, phone, message, status, errorMsg, targetEmail },
     setters: { setProperty: handlePropertyChange, setRoom, setRange, setGuests, setName, setEmail, setPhone, setMessage },
     submit,
+    minNights: MIN_NIGHTS,
   };
 }

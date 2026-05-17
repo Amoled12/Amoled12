@@ -1,21 +1,28 @@
 // Centralized site data - easy to edit
 export const SITE = {
-  brand: "Guida Escursionismo",
-  subBrand: "Case Vacanze Abruzzo",
-  email: "prenotazioni@bedbreakfastguida.it",
-  phone: "+39 000 000 0000", // placeholder
-  whatsapp: "+390000000000",  // placeholder digits only
-  whatsappDisplay: "+39 000 000 0000",
+  brand: "Case Vacanze Abruzzo",
+  parentBrand: "Guida Escursionismo",
+  domain: "casevacanzabruzzo.bedbreakfastguida.it",
+  email: "prenotazioni@bedbreakfastguida.it", // general fallback
+  emails: {
+    villalago: "prenotazioni@villalago.bedbreakfastguida.it",
+    montenero: "prenotazioni@montenero.bedbreakfastguida.it",
+  },
+  phone: "+39 347 557 5453",
+  phoneTel: "+393475575453",
+  whatsapp: "393475575453", // digits only for wa.me
+  whatsappDisplay: "+39 347 557 5453",
   tagline: "Abruzzo, Forte e Gentile.",
   description:
-    "Guidiamo escursioni dalla Majella al Gran Sasso, dai Monti della Laga ai Marsicani. Ospiti nelle nostre case in pietra a Villalago e Montenero Valcocchiara.",
+    "Case vacanze in pietra a Villalago e Montenero Valcocchiara, ed escursioni guidate dalla Majella al Gran Sasso.",
+  minNights: 2,
 };
 
 export const HERO = {
-  overline: "Dal 2008 — Guide Alpine d'Abruzzo",
+  overline: "Case Vacanze Abruzzo — Villalago · Montenero V.",
   title: "Cammina, dormi,\nrespira l'Abruzzo.",
   body:
-    "Escursioni guidate sulla Majella, sul Gran Sasso e nei Parchi Nazionali, e due case in pietra dove tornare la sera, scaldati dal camino.",
+    "Due case in pietra dove tornare la sera, scaldati dal camino. Ed escursioni guidate sulla Majella, sul Gran Sasso e nei Parchi Nazionali.",
   image:
     "https://images.unsplash.com/photo-1716024804086-7d3bc5cb916a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxhYnJ1enpvJTIwbW91bnRhaW4lMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzc4MDkxNjA3fDA&ixlib=rb-4.1.0&q=85",
 };
@@ -23,14 +30,43 @@ export const HERO = {
 export const ESCURSIONISMO_IMAGE =
   "https://images.unsplash.com/photo-1686644639739-9e22b9d49b1f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxoaWtlcnMlMjBtb3VudGFpbiUyMG5hdHVyZXxlbnwwfHx8fDE3NzgwOTE2MDd8MA&ixlib=rb-4.1.0&q=85";
 
+// Real photos from La Villetta - Villalago
 export const ROOM_IMAGES = {
   fuoco:
-    "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/52136eb68386de70d5448251ef7e781966f744d39761c4b9a243a6425643d595.png",
+    "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
   acqua:
-    "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/009481caac7672f21ea7f80365b667c83bafe269c4059ea87411cd6a76412352.png",
+    "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
   aria:
-    "https://static.prod-images.emergentagent.com/jobs/4cc350e8-d9b9-4f98-9243-09eb63defaf7/images/0da7f0185d832d7c4c9120635b6c64efa693290de23c3bb94ff715b99095bfe5.png",
+    "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
 };
+
+export const VILLETTA_GALLERY = [
+  {
+    src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/ner73ajc_photo_2026-05-16_12-26-32.jpg",
+    alt: "Il camino acceso del soggiorno",
+    caption: "Soggiorno con camino",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/7dviz8ai_photo_2026-05-16_12-26-25.jpg",
+    alt: "Scale che portano al piano superiore",
+    caption: "Scala interna",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/98zmz65p_photo_2026-05-16_12-26-09.jpg",
+    alt: "Camera Fuoco - letto matrimoniale in ottone",
+    caption: "Camera Fuoco",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/f1u4c4oh_photo_2026-05-16_12-26-18.jpg",
+    alt: "Camera Acqua - tessuti decorati e luce dorata",
+    caption: "Camera Acqua",
+  },
+  {
+    src: "https://customer-assets.emergentagent.com/job_modernize-page/artifacts/fyh3zjia_photo_2026-05-16_12-26-15.jpg",
+    alt: "Camera Aria - luminosa con porta-finestra sul giardino",
+    caption: "Camera Aria",
+  },
+];
 
 export const BLOG_POSTS = [
   {

@@ -27,11 +27,11 @@ function Logo() {
   return (
     <Link to="/" data-testid="logo-link" className="flex items-baseline gap-3 group">
       <span className="font-serif text-2xl md:text-[26px] tracking-tight text-forest leading-none">
-        Guida<span className="italic font-light"> Escursionismo</span>
+        Case<span className="italic font-light"> Vacanze</span> Abruzzo
       </span>
       <span className="hidden md:inline-block w-px h-5 bg-stone" />
       <span className="hidden md:inline-block overline text-terracotta">
-        Case Vacanze Abruzzo
+        Guida Escursionismo
       </span>
     </Link>
   );

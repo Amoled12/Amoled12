@@ -215,7 +215,7 @@ function BookingFields({ state, setters }) {
   );
 }
 
-function BookingHeading() {
+function BookingHeading({ minNights, targetEmail }) {
   return (
     <div className="grid grid-cols-12 gap-6 mb-12">
       <div className="col-span-12 md:col-span-7">
@@ -227,17 +227,24 @@ function BookingHeading() {
         </h2>
       </div>
       <div className="col-span-12 md:col-span-4 md:col-start-9 flex items-end">
-        <p className="text-ink/70 leading-relaxed">
-          Ti rispondiamo entro 24 ore con conferma e dettagli per il
-          soggiorno. Nessun pagamento richiesto online.
-        </p>
+        <div className="text-ink/70 leading-relaxed space-y-2">
+          <p>
+            Ti rispondiamo entro 24 ore con conferma e dettagli per il
+            soggiorno. Nessun pagamento richiesto online.
+          </p>
+          <p className="text-sm text-ink/60">
+            <span className="overline text-terracotta">Note</span> · Soggiorno
+            minimo <strong>{minNights} notti</strong>. La richiesta sarà inviata
+            a <span className="font-mono text-xs break-all">{targetEmail}</span>.
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
 export default function BookingForm() {
-  const { state, setters, submit } = useBookingForm();
+  const { state, setters, submit, minNights } = useBookingForm();
 
   return (
     <section
@@ -246,7 +253,7 @@ export default function BookingForm() {
       className="py-24 md:py-36 bg-parchment"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
-        <BookingHeading />
+        <BookingHeading minNights={minNights} targetEmail={state.targetEmail} />
         <form
           onSubmit={submit}
           className="grid grid-cols-12 gap-6 md:gap-12"
